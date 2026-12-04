@@ -139,3 +139,12 @@ dependencies {
 
 apply from: "$rootDir/gradle/custom-tasks.gradle"
 
+// When no real Firebase credentials are configured, the Crashlytics
+// mapping-file upload cannot succeed (it requires a valid Firebase project
+// and returns HTTP 400 with the mock google-services.json). Skip the upload
+// tasks in that case so the app can still be assembled and verified.
+if (System.getenv("GOOGLE_SERVICES_JSON") == null || System.getenv("GOOGLE_SERVICES_JSON").trim().isEmpty()) {
+    tasks.matching { it.name.toLowerCase().contains("crashlytics") && it.name.toLowerCase().contains("upload") }
+        .configureEach { enabled = false }
+}
+
