@@ -1852,34 +1852,35 @@ public class Lx {
 
     public static String c(String androidGradlePluginVersion, String
             googleMobileServicesVersion, boolean includeKotlin) {
-        return "// Top-level build file where you can add configuration options common to all sub-projects/modules.\r\n" +
-                "buildscript {\r\n" +
-                "    repositories {\r\n" +
-                "        google()\r\n" +
-                "        mavenCentral()\r\n" +
-                "    }\r\n" +
-                "    dependencies {\r\n" +
-                "        classpath 'com.android.tools.build:gradle:" + androidGradlePluginVersion + "'\r\n";
-        StringBuilder kotlin = new StringBuilder();
+        StringBuilder sb = new StringBuilder();
+        sb.append("// Top-level build file where you can add configuration options common to all sub-projects/modules.\r\n")
+                .append("buildscript {\r\n")
+                .append("    repositories {\r\n")
+                .append("        google()\r\n")
+                .append("        mavenCentral()\r\n")
+                .append("    }\r\n")
+                .append("    dependencies {\r\n")
+                .append("        classpath 'com.android.tools.build:gradle:" + androidGradlePluginVersion + "\r\n");
         if (includeKotlin) {
-            kotlin.append("        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21'\r\n");
+            sb.append("        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.21'\r\n");
         }
-        return kotlin.append("        classpath 'com.google.gms:google-services:" + googleMobileServicesVersion + "'\r\n" +
-                "        // NOTE: Do not place your application dependencies here; they belong\r\n" +
-                "        // in the individual module build.gradle files\r\n" +
-                "    }\r\n" +
-                "}\r\n" +
-                "\r\n" +
-                "allprojects {\r\n" +
-                "    repositories {\r\n" +
-                "        google()\r\n" +
-                "        mavenCentral()\r\n" +
-                "    }\r\n" +
-                "}\r\n" +
-                "\r\n" +
-                "tasks.register(\"clean\", Delete) {\r\n" +
-                "    delete rootProject.buildDir\r\n" +
-                "}\r\n").toString();
+        sb.append("        classpath 'com.google.gms:google-services:" + googleMobileServicesVersion + "\r\n"
+                + "        // NOTE: Do not place your application dependencies here; they belong\r\n"
+                + "        // in the individual module build.gradle files\r\n"
+                + "    }\r\n"
+                + "}\r\n"
+                + "\r\n"
+                + "allprojects {\r\n"
+                + "    repositories {\r\n"
+                + "        google()\r\n"
+                + "        mavenCentral()\r\n"
+                + "    }\r\n"
+                + "}\r\n"
+                + "\r\n"
+                + "tasks.register(\"clean\", Delete) {\r\n"
+                + "    delete rootProject.buildDir\r\n"
+                + "}\r\n");
+        return sb.toString();
     }
 
     /**
