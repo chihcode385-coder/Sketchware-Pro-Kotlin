@@ -3746,6 +3746,7 @@ public class Lx {
                 } else if (type.equals("byte")) {
                     out.append("(").append(expr).append(") as Byte");
                 } else if (type.length() > 0 && !type.contains(" ")
+                        && !type.contains("(") && !type.contains(")")
                         && (Character.isUpperCase(type.charAt(0)) || type.indexOf('.') >= 0)) {
                     // reference cast: (Type) expr -> (expr) as Type (capitalized/qualified type)
                     out.append("(").append(expr).append(") as ").append(type);
