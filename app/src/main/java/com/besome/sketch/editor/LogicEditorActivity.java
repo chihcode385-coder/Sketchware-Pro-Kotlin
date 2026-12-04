@@ -109,6 +109,7 @@ import a.a.a.sq;
 import a.a.a.uq;
 import a.a.a.wB;
 import a.a.a.xB;
+import a.a.a.Lx;
 import a.a.a.yq;
 import dev.aldi.sayuti.block.ExtraPaletteBlock;
 import mod.bobur.VectorDrawableLoader;
@@ -2508,15 +2509,26 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         yq.a(jC.c(scId), jC.b(scId), jC.a(scId));
 
         boolean isFragment = M.fileName.contains("_fragment");
+        boolean isKotlin = yq.isKotlinEnabled;
 
         String code = new Fx(M.getActivityName(), yq.N, o.getBlocks(), isViewBindingEnabled).a();
+
+        // Convert the generated Java activity to a Kotlin class when the
+        // project is set to Kotlin, matching the code-generation pipeline.
+        if (isKotlin) {
+            code = Lx.toKotlinActivity(code);
+        }
+
         code = code.replaceAll("\\$className", M.getActivityName())
                 .replaceAll("\\$context", isFragment ? "getContext()" : M.getActivityName() + ".this");
+        if (isFragment) {
+            code = code.replaceAll(M.getActivityName() + "\\.this", "getContext()");
+        }
 
         var intent = new Intent(this, CodeViewerActivity.class);
         intent.putExtra("code", code);
         intent.putExtra("sc_id", scId);
-        intent.putExtra("scheme", CodeViewerActivity.SCHEME_JAVA);
+        intent.putExtra("scheme", isKotlin ? CodeViewerActivity.SCHEME_KOTLIN : CodeViewerActivity.SCHEME_JAVA);
         startActivity(intent);
     }
 

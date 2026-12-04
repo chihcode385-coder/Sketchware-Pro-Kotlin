@@ -16,6 +16,7 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
 
     public static final String SCHEME_XML = "xml";
     public static final String SCHEME_JAVA = "java";
+    public static final String SCHEME_KOTLIN = "kotlin";
 
     private ActivityCodeViewerBinding binding;
 
@@ -48,6 +49,8 @@ public class CodeViewerActivity extends BaseAppCompatActivity {
     private void loadColorScheme(String scheme) {
         if (scheme.equals(SCHEME_XML)) {
             EditorUtils.loadXmlConfig(binding.editor);
+        } else if (scheme.equals(SCHEME_KOTLIN)) {
+            EditorUtils.loadKotlinConfig(binding.editor);
         } else {
             EditorUtils.loadJavaConfig(binding.editor);
         }

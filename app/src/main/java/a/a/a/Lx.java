@@ -3818,7 +3818,10 @@ public class Lx {
             String num = dm.group(1);
             dm.appendReplacement(dsb, Matcher.quoteReplacement(num.contains(".") ? num : num + ".0"));
         }
-        dm.appendTail(dsb);
+        // Matcher.appendTail(StringBuilder) is Java 9+ and unavailable on the
+        // Android runtime, which caused a NoSuchMethodError crash. Append the
+        // remaining tail manually using the Java 8-compatible overload instead.
+        dsb.append(s, dm.end(), s.length());
         s = dsb.toString();
         s = convertCasts(s);
         return s;

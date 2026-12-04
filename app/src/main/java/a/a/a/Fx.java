@@ -344,7 +344,9 @@ public class Fx {
             String num = dm.group(1);
             dm.appendReplacement(dsb, java.util.regex.Matcher.quoteReplacement(num.contains(".") ? num : num + ".0"));
         }
-        dm.appendTail(dsb);
+        // Matcher.appendTail(StringBuilder) is Java 9+ and unavailable on the
+        // Android runtime (NoSuchMethodError). Append the tail manually.
+        dsb.append(s, dm.end(), s.length());
         s = dsb.toString();
         // Java boxed unboxing calls are not needed/invalid on Kotlin primitive wrappers
         s = s.replaceAll("\\.doubleValue\\(\\)", "");
