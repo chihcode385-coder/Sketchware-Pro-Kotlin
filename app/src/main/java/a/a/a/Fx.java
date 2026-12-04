@@ -340,13 +340,18 @@ public class Fx {
         java.util.regex.Pattern doubleSuffix = java.util.regex.Pattern.compile("\\b(\\d+(?:\\.\\d+)?)d\\b");
         java.util.regex.Matcher dm = doubleSuffix.matcher(s);
         StringBuilder dsb = new StringBuilder();
+        int tailStart = 0;
         while (dm.find()) {
             String num = dm.group(1);
             dm.appendReplacement(dsb, java.util.regex.Matcher.quoteReplacement(num.contains(".") ? num : num + ".0"));
+            tailStart = dm.end();
         }
         // Matcher.appendTail(StringBuilder) is Java 9+ and unavailable on the
-        // Android runtime (NoSuchMethodError). Append the tail manually.
-        dsb.append(s, dm.end(), s.length());
+        // Android runtime (NoSuchMethodError). Append the tail manually; when
+        // no match occurred tailStart stays 0 and the whole input is appended,
+        // matching appendTail's behavior (calling dm.end() with no prior match
+        // would throw IllegalStateException).
+        dsb.append(s, tailStart, s.length());
         s = dsb.toString();
         // Java boxed unboxing calls are not needed/invalid on Kotlin primitive wrappers
         s = s.replaceAll("\\.doubleValue\\(\\)", "");
